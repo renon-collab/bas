@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Registrarse - Cubos de Misterio</title>
+    <link rel="stylesheet" href="login.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+<script src="varita.js"></script>
+
+<body>
+
+    <div class="login-container-horizontal">
+
+        <div class="brand-panel">
+            <div class="cubo-portada-badge">
+                <span class="signo-interrogacion">?</span>
+                <span class="estrella e1">✨</span>
+                <span class="estrella e2">✨</span>
+            </div>
+
+            <div class="login-header">
+                <h2>CUBOS DE <span class="texto-lettering">Misterio</span></h2>
+                <p>Crea tu cuenta</p>
+            </div>
+
+            <div class="action-panel">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terminos">
+                    <label for="terminos">Confirmo que los datos son correctos y acepto los términos.</label>
+                </div>
+
+                <button type="button" onclick="enviarFormulario()" class="btn-submit">acepto </button>
+
+                <div class="login-footer">
+                    <p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+                    <p style="margin-top: 10px;"><a href="portada.html">Regresar a la página principal</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="fields-panel">
+            <form id="formRegistro" action="registrar.php" method="POST">
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Nombre(s)</label>
+                        <input type="text" name="nombre" id="nombre" placeholder="Ej. Francis" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Apellidos</label>
+                        <input type="text" name="apellidos" id="apellidos" placeholder="Ej. Carrazo" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="correo" id="correo" placeholder="tu.correo@ejemplo.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Contraseña</label>
+                        <input type="password" name="password" id="password" placeholder="Mínimo 6 caracteres" required
+                            minlength="6">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Número Telefónico</label>
+                    <input type="tel" name="telefono" id="telefono" placeholder="Ej. 2461044830" required
+                        maxlength="10">
+                </div>
+
+                <div class="input-group">
+                    <label>Estado de Procedencia</label>
+                    <select name="estado" id="estado" required>
+                        <option value="">Selecciona tu estado...</option>
+                        <option value="Tlaxcala">Tlaxcala</option>
+                        <option value="CDMX">Ciudad de México</option>
+                        <option value="Puebla">Puebla</option>
+                        <option value="EdoMex">Estado de México</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>¿Desde qué equipo ingresas?:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="dispositivo" value="Personal" checked> Personal</label>
+                            <label><input type="radio" name="dispositivo" value="Publico"> Público</label>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Método de Verificación:</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="verificacion" value="Correo" checked> Correo</label>
+                            <label><input type="radio" name="verificacion" value="SMS"> SMS</label>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        /* Validación en tiempo real: mensajes bajo cada recuadro mientras se escribe. */
+        (function () {
+            const reglas = [
+                {
+                    sel: '#nombre, #nombreCliente', fn: v => {
+                        if (!v) return 'Escribe tu nombre.';
+                        if (/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/.test(v)) return 'Este recuadro solo acepta letras (sin números ni símbolos).';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#apellidos', fn: v => {
+                        if (!v) return 'Escribe tus apellidos.';
+                        if (/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/.test(v)) return 'Este recuadro solo acepta letras (sin números ni símbolos).';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#correo, #correoCliente, #correoLogin', fn: v => {
+                        if (!v) return 'Escribe tu correo.';
+                        if (!v.includes('@')) return 'Falta el símbolo @ (ej. ana@ejemplo.com).';
+                        const dom = v.split('@')[1] || '';
+                        if (!dom) return 'Falta el dominio después del @ (ej. ejemplo.com).';
+                        if (!dom.includes('.')) return 'Falta el punto en el dominio (ej. ejemplo.com).';
+                        if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{3}$/.test(v)) return 'Después del punto deben ir exactamente 3 letras (com, net, org...).';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#password, #passwordLogin', contador: 6, fn: v => {
+                        if (!v) return 'Escribe tu contraseña.';
+                        if (v.length < 6) return 'La contraseña debe tener mínimo 6 caracteres (llevas ' + v.length + ').';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#telefono', fn: v => {
+                        if (!v) return 'Escribe tu teléfono.';
+                        if (/\D/.test(v)) return 'Este recuadro solo acepta números.';
+                        if (v.length !== 10) return 'El teléfono debe tener exactamente 10 dígitos (llevas ' + v.length + ').';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#direccionCliente', fn: v => {
+                        if (!v) return 'Escribe tu dirección.';
+                        if (/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s.,#-]/.test(v)) return 'Solo se permiten letras, números y . , # -';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#numTarjeta', fn: v => {
+                        if (!v) return 'Escribe el número de tarjeta.';
+                        if (/\D/.test(v)) return 'Este recuadro solo acepta números (sin letras ni espacios).';
+                        if (v.length !== 12) return 'El número de tarjeta debe tener exactamente 12 dígitos (llevas ' + v.length + ').';
+                        return '';
+                    }
+                },
+                {
+                    sel: 'input[name="fecha_exp"]', fn: v => {
+                        if (!v) return 'Escribe la fecha de expiración.';
+                        if (/[^0-9\/]/.test(v)) return 'Solo se aceptan números y la diagonal /.';
+                        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(v)) return 'Usa el formato MM/AA (ejemplo: 12/27).';
+                        return '';
+                    }
+                },
+                {
+                    sel: 'input[name="cvv"]', fn: v => {
+                        if (!v) return 'Escribe el código CVV.';
+                        if (/\D/.test(v)) return 'Este recuadro solo acepta números.';
+                        if (v.length !== 3) return 'El CVV debe tener exactamente 3 dígitos (llevas ' + v.length + ').';
+                        return '';
+                    }
+                }
+            ];
+
+            function mensajeDe(input) {
+                let m = input.parentNode.querySelector('.msg-tiempo-real');
+                if (!m) {
+                    m = document.createElement('div');
+                    m.className = 'msg-tiempo-real';
+                    m.style.cssText = 'display:block;box-sizing:border-box;height:34px;margin-top:4px;font-size:12px;line-height:16px;font-weight:600;';
+                    input.insertAdjacentElement('afterend', m);
+                }
+                return m;
+            }
+
+            function revisar(input, regla) {
+                const valor = input.value;
+                const m = mensajeDe(input);
+                const error = regla.fn(regla.sinTrim ? valor : valor.trim());
+                if (error) {
+                    m.textContent = '⚠️ ' + error;
+                    m.style.color = '#d32f2f';
+                    input.style.borderColor = '#d32f2f';
+                } else {
+                    m.textContent = '✅ Correcto';
+                    m.style.color = '#1b7a3d';
+                    input.style.borderColor = '#2e9e55';
+                }
+            }
+
+            function manejar(e) {
+                const input = e.target;
+                if (!input || input.tagName !== 'INPUT') return;
+                for (const regla of reglas) {
+                    if (input.matches(regla.sel)) {
+                        if (e.type === 'blur' && input.value === '') return;
+                        revisar(input, regla);
+                        return;
+                    }
+                }
+            }
+            function preparar() {
+                reglas.forEach(function (r) {
+                    document.querySelectorAll(r.sel).forEach(function (i) { mensajeDe(i); });
+                });
+            }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preparar);
+            else preparar();
+
+            document.addEventListener('input', manejar, true);
+            document.addEventListener('blur', manejar, true);
+            console.log('validacion_tiempo_real.js cargado');
+        })();
+
+    </script>
+    <script>
+        function enviarFormulario() {
+            const nombre = document.getElementById('nombre').value.trim();
+            const apellidos = document.getElementById('apellidos').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const password = document.getElementById('password').value;
+            const estado = document.getElementById('estado').value;
+            const terminos = document.getElementById('terminos').checked;
+
+            if (!nombre || !apellidos || !correo || !password || !estado) {
+                avisoPro({ tipo: 'aviso', titulo: 'Faltan datos', mensaje: 'Por favor llena todos los campos para crear tu cuenta.' });
+                return;
+            }
+
+            if (password.length < 6) {
+                avisoPro({ tipo: 'aviso', titulo: 'Contraseña muy corta', mensaje: 'Tu contraseña debe tener al menos 6 caracteres.' });
+                return;
+            }
+
+            if (!terminos) {
+                avisoPro({ tipo: 'aviso', titulo: 'Acepta los términos', mensaje: 'Marca la casilla de confirmación para poder crear tu cuenta.' });
+                return;
+            }
+
+            // Enviar el formulario
+            document.getElementById('formRegistro').submit();
+        }
+    </script>
+
+    <script>
+        /* Ventana de aviso de Cubos de Misterio (reemplaza a alert). Uso: avisoPro({tipo, titulo, mensaje, boton, auto, alCerrar}) */
+        (function () {
+            if (window.avisoPro) return;
+
+            var ICONOS = {
+                exito: { color: '#22a06b', fondo: '#e4f6ee', svg: '<path d="M5 12.5l4.5 4.5L19 7.5" />' },
+                error: { color: '#e5484d', fondo: '#fdeaea', svg: '<path d="M7 7l10 10M17 7L7 17" />' },
+                aviso: { color: '#e08a00', fondo: '#fff3dc', svg: '<path d="M12 6.5v7M12 17.2v.3" />' },
+                info: { color: '#7b5df0', fondo: '#efeafe', svg: '<path d="M12 11v6M12 7.3v.3" />' }
+            };
+
+            var CSS = '' +
+                '.avp-fondo{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;' +
+                'background:rgba(42,40,47,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:avp-fade .2s ease-out}' +
+                '.avp-caja{position:relative;overflow:hidden;width:100%;max-width:420px;background:#fff;border-radius:24px;padding:34px 28px 26px;' +
+                'text-align:center;font-family:"Plus Jakarta Sans","Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;' +
+                'box-shadow:0 28px 70px rgba(123,93,240,.35),0 4px 14px rgba(0,0,0,.08);animation:avp-pop .28s cubic-bezier(.2,.9,.3,1.2)}' +
+                '.avp-icono{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:avp-icono .45s .1s both cubic-bezier(.2,.9,.3,1.3)}' +
+                '.avp-icono svg{width:34px;height:34px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
+                '.avp-titulo{margin:0 0 8px;font-size:21px;font-weight:800;color:#2a282f;line-height:1.25}' +
+                '.avp-texto{margin:0;font-size:14.5px;line-height:1.6;color:#6a6670;white-space:pre-line}' +
+                '.avp-detalle{margin:12px 0 0;font-size:11.5px;color:#a09ca8;word-break:break-word}' +
+                '.avp-boton{display:block;width:100%;margin-top:24px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:#fff;' +
+                'background:linear-gradient(135deg,#a48cfb,#7b5df0);box-shadow:0 10px 22px rgba(123,93,240,.35);transition:transform .15s,box-shadow .15s}' +
+                '.avp-boton:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(123,93,240,.42)}' +
+                '.avp-boton:focus-visible{outline:3px solid rgba(123,93,240,.4);outline-offset:3px}' +
+                '.avp-barra{position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:left;background:linear-gradient(90deg,#a48cfb,#7b5df0);animation:avp-barra linear forwards}' +
+                '@keyframes avp-fade{from{opacity:0}to{opacity:1}}' +
+                '@keyframes avp-pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}' +
+                '@keyframes avp-icono{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}' +
+                '@keyframes avp-barra{from{transform:scaleX(1)}to{transform:scaleX(0)}}' +
+                '@media (prefers-reduced-motion:reduce){.avp-fondo,.avp-caja,.avp-icono{animation:none}}';
+
+            function estilos() {
+                if (document.getElementById('avp-estilos')) return;
+                var s = document.createElement('style');
+                s.id = 'avp-estilos';
+                s.textContent = CSS;
+                document.head.appendChild(s);
+            }
+
+            function texto(el, valor) { el.textContent = valor == null ? '' : String(valor); return el; }
+
+            window.avisoPro = function (o) {
+                o = o || {};
+                estilos();
+                var tipo = ICONOS[o.tipo] ? o.tipo : 'info';
+                var ic = ICONOS[tipo];
+                var cerrado = false, timer = null, previo = document.activeElement;
+
+                var fondo = document.createElement('div');
+                fondo.className = 'avp-fondo';
+                var caja = document.createElement('div');
+                caja.className = 'avp-caja';
+                caja.setAttribute('role', 'alertdialog');
+                caja.setAttribute('aria-modal', 'true');
+                caja.setAttribute('aria-labelledby', 'avp-t');
+
+                var icono = document.createElement('div');
+                icono.className = 'avp-icono';
+                icono.style.background = ic.fondo;
+                icono.innerHTML = '<svg viewBox="0 0 24 24" stroke="' + ic.color + '" aria-hidden="true">' + ic.svg + '</svg>';
+
+                var t = texto(document.createElement('h2'), o.titulo || '');
+                t.className = 'avp-titulo'; t.id = 'avp-t';
+                caja.appendChild(icono); caja.appendChild(t);
+                if (o.mensaje) caja.appendChild(texto(Object.assign(document.createElement('p'), { className: 'avp-texto' }), o.mensaje));
+                if (o.detalle) caja.appendChild(texto(Object.assign(document.createElement('p'), { className: 'avp-detalle' }), o.detalle));
+
+                var b = texto(document.createElement('button'), o.boton || 'Aceptar');
+                b.type = 'button'; b.className = 'avp-boton';
+                caja.appendChild(b);
+
+                if (o.auto > 0) {
+                    var barra = document.createElement('div');
+                    barra.className = 'avp-barra';
+                    barra.style.animationDuration = o.auto + 'ms';
+                    caja.appendChild(barra);
+                }
+                fondo.appendChild(caja);
+                document.body.appendChild(fondo);
+                b.focus();
+
+                function cerrar() {
+                    if (cerrado) return;
+                    cerrado = true;
+                    clearTimeout(timer);
+                    document.removeEventListener('keydown', tecla, true);
+                    if (fondo.parentNode) fondo.parentNode.removeChild(fondo);
+                    try { if (previo && previo.focus) previo.focus(); } catch (e) { }
+                    if (typeof o.alCerrar === 'function') o.alCerrar();
+                }
+                function tecla(e) {
+                    if (e.key === 'Escape') { e.preventDefault(); cerrar(); }
+                    else if (e.key === 'Tab') { e.preventDefault(); b.focus(); }
+                }
+                document.addEventListener('keydown', tecla, true);
+                b.addEventListener('click', cerrar);
+                if (o.auto > 0) timer = setTimeout(cerrar, o.auto);
+                return { cerrar: cerrar };
+            };
+        })();
+
+    </script>
+</body>
+
+</html>

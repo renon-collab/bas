@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestras categorías - Cubos de Misterio</title>
+    <link rel="stylesheet" href="categorias.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        .modal-contenido {
+            max-width: 980px;
+            width: 94%;
+        }
+
+        .seccion-reseñas {
+            grid-column: 1 / -1;
+            width: 100%;
+            margin-top: 26px;
+            padding-top: 22px;
+            border-top: 1px solid #ece6fa;
+        }
+
+        #iframeReseñas {
+            display: block;
+            width: 100%;
+            min-height: 660px;
+            border: none;
+            border-radius: 20px;
+            background: transparent;
+        }
+    </style>
+</head>
+
+<script src="script.js"></script>
+<script src="validar.js"></script>
+<script src="varita.js"></script>
+
+<body>
+
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-box">?</div>
+            <div class="logo-text">
+                <span class="logo-line1">CUBOS DE</span>
+                <span class="logo-line2">MISTERIO</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <a href="portada.html">Inicio</a>
+            <a href="categorias.html" class="active">Categorías</a>
+            <a href="funcion.html">Cómo funciona</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="header-icons" style="display: flex; align-items: center; gap: 15px;">
+            <a href="carrito.html" class="icon-btn" title="Ver Carrito">🛍️</a>
+            <div id="contenedorUsuarioHeader"></div>
+        </div>
+
+    </header>
+
+    <main>
+
+        <h1>Nuestras categorías</h1>
+        <p class="descripcion">
+            Elige el tipo de reunión y descubre la experiencia que tenemos para ti.
+        </p>
+
+        <section class="categorias">
+
+            <div class="tarjeta rosa"
+                onclick="abrirModal('Pijamada', 'Risas, juegos y mucha diversión', 'pijamada.jpg', '🛌')">
+                <div class="imagen">
+                    <img src="p2.jpg" alt="Pijamada"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=500&auto=format&fit=crop&q=60';">
+                </div>
+                <div class="contenido">
+                    <div>
+                        <h2>Pijamada</h2>
+                        <p>Risas, juegos y mucha diversión</p>
+                    </div>
+                    <button type="button" class="btn-flecha">→</button>
+                </div>
+            </div>
+
+            <div class="tarjeta amarillo"
+                onclick="abrirModal('Noche de películas', 'Palomitas, películas y buena compañía', 'peliculas.jpg', '🎬')">
+                <div class="imagen">
+                    <img src="p1.jpg" alt="Noche de películas"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=60';">
+                </div>
+                <div class="contenido">
+                    <div>
+                        <h2>Noche de películas</h2>
+                        <p>Palomitas, películas y buena compañía</p>
+                    </div>
+                    <button type="button" class="btn-flecha">→</button>
+                </div>
+            </div>
+
+            <div class="tarjeta verde"
+                onclick="abrirModal('Reunión familiar', 'Momentos inolvidables que unen a la familia', 'familia.jpg', '🏡')">
+                <div class="imagen">
+                    <img src="p3.jpg" alt="Reunión familiar"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500&auto=format&fit=crop&q=60';">
+                </div>
+                <div class="contenido">
+                    <div>
+                        <h2>Reunión familiar</h2>
+                        <p>Momentos que unen</p>
+                    </div>
+                    <button type="button" class="btn-flecha">→</button>
+                </div>
+            </div>
+
+            <div class="tarjeta morado"
+                onclick="abrirModal('Día de relajación', 'Desconecta de la rutina y disfruta del relax', 'relajacion.jpg', '🧘')">
+                <div class="imagen">
+                    <img src="pp.jpg" alt="Día de relajación"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=500&auto=format&fit=crop&q=60';">
+                </div>
+                <div class="contenido">
+                    <div>
+                        <h2>Día de relajación</h2>
+                        <p>Desconecta y disfruta</p>
+                    </div>
+                    <button type="button" class="btn-flecha">→</button>
+                </div>
+            </div>
+
+            <div class="tarjeta rosa"
+                onclick="abrirModal('Reunión de amigos', 'Retos, juegos de mesa y experiencias compartidas', 'amigos.jpg', '🎉')">
+                <div class="imagen">
+                    <img src="p4.jpg" alt="Reunión de amigos"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&auto=format&fit=crop&q=60';">
+                </div>
+                <div class="contenido">
+                    <div>
+                        <h2>Reunión de amigos</h2>
+                        <p>Juega, comparte, vive</p>
+                    </div>
+                    <button type="button" class="btn-flecha">→</button>
+                </div>
+            </div>
+
+            <div class="tarjeta amarillo"
+                onclick="abrirModal('Día en pareja', 'Planes románticos y dinámicas divertidas de a dos', 'pareja.jpg', '❤️')">
+                <div class="imagen">
+                    <img src="p5.jpg" alt="Día en pareja"
+                        onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&auto=format&fit=crop&q=60';">
+                </div>
+                <div class="contenido">
+                    <div>
+                        <h2>Día en pareja</h2>
+                        <p>Planes que enamoran</p>
+                    </div>
+                    <button type="button" class="btn-flecha">→</button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>👨‍💻 Desarrolladores</h3>
+                <p style="font-size: 12px; line-height: 1.4;">
+                    Cuahutecatl Gallegos Angel Gabriel<br>
+                    Pastrana Hernandez Renata<br>
+                    Xochitiotzi Tzompantzi Sandra Paola
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>📞 Contacto</h3>
+                <p>246 000 0000</p>
+                <p style="margin-top: 4px;">Cajas.misterio01@gmail.com</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>📸 Síguenos</h3>
+                <div class="footer-socials">
+                    <a href="https://instagram.com" target="_blank" class="footer-btn"
+                        aria-label="Instagram">@CajasMistery</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="modalProducto" class="modal">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" onclick="cerrarModal()">&times;</span>
+
+            <div class="modal-grid">
+                <div class="modal-galeria">
+                    <div class="miniaturas">
+                        <div class="thumb activa" id="modalThumb1">🎁</div>
+                        <div class="thumb" id="modalThumb2">⭐</div>
+                        <div class="thumb" id="modalThumb3">✨</div>
+                    </div>
+                    <div class="imagen-principal-caja" id="modalPreviewBox">
+                        <img id="modalImagenSrc" src="" alt="Caja"
+                            style="display:none; width: 100%; height: 100%; object-fit: cover; border-radius: 15px;">
+                        <span id="modalEmojiGrande" style="font-size: 130px;">🎁</span>
+                    </div>
+                </div>
+
+                <div class="modal-info">
+                    <h2 id="modalTitulo">Nombre Categoría</h2>
+                    <p id="modalSubtitulo" class="modal-desc">Descripción detallada de la categoría elegida.</p>
+
+                    <div class="estrellas">
+                        <span>★★★★★</span> <strong>4.9</strong> <span class="votos">(32 opiniones)</span>
+                    </div>
+
+                    <div class="selector-paquete">
+                        <label class="opcion-paquete activo" id="optEstandar"
+                            onclick="seleccionarVersion('Estándar', 280)">
+                            <input type="radio" name="versionCaja" checked>
+                            <div class="paquete-info">
+                                <strong>Edición Estándar</strong>
+                                <p>Caja básica con dinámicas principales, guías e instructivo completo.</p>
+                            </div>
+                            <span class="precio-tag">$280 MXN</span>
+                        </label>
+
+                        <label class="opcion-paquete" id="optPremium" onclick="seleccionarVersion('Premium', 450)">
+                            <input type="radio" name="versionCaja">
+                            <div class="paquete-info">
+                                <strong>Edición Premium</strong>
+                                <p>Incluye todo lo estándar + accesorios temáticos extra, snacks y sorpresas VIP.</p>
+                            </div>
+                            <span class="precio-tag">$450 MXN</span>
+                        </label>
+                    </div>
+
+                    <div class="precio-destacado">
+                        <span id="modalPrecioMonto">$280</span> <span class="mxn">MXN</span>
+                    </div>
+
+                    <div class="bloque-incluye">
+                        <h4>La caja incluye:</h4>
+                        <div class="tags-incluye">
+                            <span class="tag">🎲 Dinámicas e Instructivo</span>
+                            <span class="tag">🧩 Materiales temáticos</span>
+                            <span class="tag">🎉 Retos grupales</span>
+                        </div>
+                    </div>
+
+                    <div class="acciones-compra">
+                        <div class="contador">
+                            <button type="button" onclick="cambiarCantModal(-1)">-</button>
+                            <span id="cantModalNum">1</span>
+                            <button type="button" onclick="cambiarCantModal(1)">+</button>
+                        </div>
+                        <button class="btn-agregar-carrito" onclick="agregarAlCarritoDesdeModal()">
+                            🛒 Agregar al Carrito
+                        </button>
+                    </div>
+
+                    <details class="acordeon">
+                        <summary>Detalles del envío y contenido <span class="flecha-v">▾</span></summary>
+                        <p>Cada caja es preparada a mano con materiales de alta calidad y empaquetada de manera sellada
+                            para garantizar la sorpresa hasta el momento de abrirla.</p>
+                    </details>
+                </div>
+
+                <div class="seccion-reseñas">
+                    <iframe id="iframeReseñas" src="reseñas.html?categoria=general" title="Reseñas de clientes"
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <button class="btn-flotante-ayuda"
+        onclick="avisoPro({tipo:'info',titulo:'Soporte Cubos de Misterio',mensaje:'¿Tienes preguntas sobre tu caja o envío?\nEscríbenos a soporte@cubosdemisterio.com'})"
+        title="Soporte">?</button>
+
+    <script>
+        (function () {
+            const colores = ["rosa", "amarillo", "verde", "morado"];
+            const preciosPorCategoria = new Map();
+            const modalOriginal = window.abrirModal;
+
+            function formatearPrecio(valor) {
+                const num = Number(valor);
+                if (!Number.isFinite(num) || num <= 0) return "0";
+                return Number.isInteger(num) ? String(num) : num.toFixed(2);
+            }
+
+            function actualizarModalConPrecios(nombreCategoria, precioEstandar, precioPremium) {
+                const est = Number(precioEstandar) > 0 ? Number(precioEstandar) : 280;
+                const pre = Number(precioPremium) > 0 ? Number(precioPremium) : 450;
+
+                const optEst = document.getElementById("optEstandar");
+                const optPre = document.getElementById("optPremium");
+                const monto = document.getElementById("modalPrecioMonto");
+
+                if (optEst) {
+                    const tagEst = optEst.querySelector(".precio-tag");
+                    if (tagEst) tagEst.textContent = "$" + formatearPrecio(est) + " MXN";
+                    optEst.setAttribute("onclick", `seleccionarVersion('Estándar', ${est})`);
+                }
+
+                if (optPre) {
+                    const tagPre = optPre.querySelector(".precio-tag");
+                    if (tagPre) tagPre.textContent = "$" + formatearPrecio(pre) + " MXN";
+                    optPre.setAttribute("onclick", `seleccionarVersion('Premium', ${pre})`);
+                }
+
+                if (typeof window.seleccionarVersion === "function") {
+                    window.seleccionarVersion("Estándar", est);
+                } else if (monto) {
+                    monto.textContent = "$" + formatearPrecio(est);
+                }
+            }
+
+            window.abrirModal = function (titulo, subtitulo, imagen, emoji) {
+                if (typeof modalOriginal === "function") {
+                    modalOriginal(titulo, subtitulo, imagen, emoji);
+                }
+
+                const iframeReseñas = document.getElementById("iframeReseñas");
+                if (iframeReseñas) {
+                    iframeReseñas.src = "reseñas.html?categoria=" + encodeURIComponent(titulo || "general");
+                }
+
+                const clave = String(titulo || "").trim().toLowerCase();
+                if (preciosPorCategoria.has(clave)) {
+                    const precios = preciosPorCategoria.get(clave);
+                    actualizarModalConPrecios(titulo, precios.estandar, precios.premium);
+                } else {
+                    actualizarModalConPrecios(titulo, 280, 450);
+                }
+            };
+
+            document.addEventListener("DOMContentLoaded", async () => {
+                const seccion = document.querySelector("section.categorias");
+                if (!seccion) return;
+
+                const categoriasBase = new Set(
+                    Array.from(seccion.querySelectorAll(".tarjeta h2"))
+                        .map(el => el.textContent.trim().toLowerCase())
+                );
+
+                try {
+                    const resp = await fetch("obtener_productos.php", { cache: "no-store" });
+                    const data = await resp.json();
+
+                    if (!data.ok || !Array.isArray(data.productos)) return;
+
+                    data.productos.forEach((prod, idx) => {
+                        const nombre = String(prod.categoria || "").trim();
+                        if (!nombre) return;
+
+                        const clave = nombre.toLowerCase();
+                        const est = Number(prod.precio_estandar) > 0 ? Number(prod.precio_estandar) : 280;
+                        const pre = Number(prod.precio_premium) > 0 ? Number(prod.precio_premium) : 450;
+                        const desc = String(prod.descripcion || "").trim() || `Experiencia temática de ${nombre}`;
+
+                        preciosPorCategoria.set(clave, { estandar: est, premium: pre });
+
+                        if (categoriasBase.has(clave)) return;
+
+                        const color = colores[idx % colores.length];
+                        const tarjeta = document.createElement("div");
+                        tarjeta.className = "tarjeta " + color;
+
+                        tarjeta.addEventListener("click", () => {
+                            window.abrirModal(
+                                nombre,
+                                desc,
+                                "p1.jpg",
+                                "🎁"
+                            );
+                        });
+
+                        tarjeta.innerHTML = `
+                        <div class="imagen">
+                            <img src="p1.jpg" alt="${nombre}"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=500&auto=format&fit=crop&q=60';">
+                        </div>
+                        <div class="contenido">
+                            <div>
+                                <h2>${nombre}</h2>
+                                <p>${desc}</p>
+                            </div>
+                            <button type="button" class="btn-flecha">→</button>
+                        </div>
+                    `;
+
+                        seccion.appendChild(tarjeta);
+                        categoriasBase.add(clave);
+                    });
+
+                } catch (err) {
+                    console.error("Error al sincronizar categorías:", err);
+                }
+            });
+        })();
+    </script>
+
+    <script>
+        (function () {
+            if (window.avisoPro) return;
+            var ICONOS = {
+                exito: { color: '#22a06b', fondo: '#e4f6ee', svg: '<path d="M5 12.5l4.5 4.5L19 7.5" />' },
+                error: { color: '#e5484d', fondo: '#fdeaea', svg: '<path d="M7 7l10 10M17 7L7 17" />' },
+                aviso: { color: '#e08a00', fondo: '#fff3dc', svg: '<path d="M12 6.5v7M12 17.2v.3" />' },
+                info: { color: '#7b5df0', fondo: '#efeafe', svg: '<path d="M12 11v6M12 7.3v.3" />' }
+            };
+            var CSS = '.avp-fondo{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(42,40,47,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.avp-caja{position:relative;overflow:hidden;width:100%;max-width:420px;background:#fff;border-radius:24px;padding:34px 28px 26px;text-align:center;font-family:"Plus Jakarta Sans",sans-serif;box-shadow:0 28px 70px rgba(123,93,240,.35)}.avp-icono{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center}.avp-icono svg{width:34px;height:34px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.avp-titulo{margin:0 0 8px;font-size:21px;font-weight:800;color:#2a282f}.avp-texto{margin:0;font-size:14.5px;line-height:1.6;color:#6a6670;white-space:pre-line}.avp-boton{display:block;width:100%;margin-top:24px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#a48cfb,#7b5df0)}';
+            window.avisoPro = function (o) {
+                o = o || {};
+                if (!document.getElementById('avp-estilos')) {
+                    var s = document.createElement('style'); s.id = 'avp-estilos'; s.textContent = CSS; document.head.appendChild(s);
+                }
+                var ic = ICONOS[ICONOS[o.tipo] ? o.tipo : 'info'];
+                var fondo = document.createElement('div'); fondo.className = 'avp-fondo';
+                var caja = document.createElement('div'); caja.className = 'avp-caja';
+                var icono = document.createElement('div'); icono.className = 'avp-icono'; icono.style.background = ic.fondo;
+                icono.innerHTML = '<svg viewBox="0 0 24 24" stroke="' + ic.color + '">' + ic.svg + '</svg>';
+                var t = document.createElement('h2'); t.className = 'avp-titulo'; t.textContent = o.titulo || '';
+                caja.appendChild(icono); caja.appendChild(t);
+                if (o.mensaje) { var p = document.createElement('p'); p.className = 'avp-texto'; p.textContent = o.mensaje; caja.appendChild(p); }
+                var b = document.createElement('button'); b.type = 'button'; b.className = 'avp-boton'; b.textContent = o.boton || 'Aceptar';
+                caja.appendChild(b); fondo.appendChild(caja); document.body.appendChild(fondo); b.focus();
+                function cerrar() { if (fondo.parentNode) fondo.parentNode.removeChild(fondo); if (typeof o.alCerrar === 'function') o.alCerrar(); }
+                b.addEventListener('click', cerrar);
+                fondo.addEventListener('click', function (e) { if (e.target === fondo) cerrar(); });
+            };
+        })();
+    </script>
+
+</body>
+
+</html>

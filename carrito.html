@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cubos de Misterio - Formulario de Pedido</title>
+    <link rel="stylesheet" href="portada.css">
+    <link rel="stylesheet" href="categorias.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        .checkout-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: 0 14px 36px rgba(123, 93, 240, 0.10);
+            border: 1px solid #efe9fc;
+            margin-top: 20px;
+        }
+
+        .checkout-section-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: #6b3ce0;
+            margin-bottom: 16px;
+        }
+
+        .calendario-box {
+            background: #faf8ff;
+            border: 1px solid #e4dbfb;
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+        }
+
+        .calendario-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .calendario-atajos {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-fecha-rapida {
+            border: 1px solid #d9ccff;
+            background: #ffffff;
+            color: #5b2fd1;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-fecha-rapida:hover {
+            background: #6b3ce0;
+            color: #ffffff;
+            border-color: #6b3ce0;
+        }
+
+        .calendario-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .cal-dia-nombre {
+            font-size: 11px;
+            font-weight: 800;
+            color: #847d99;
+            padding: 4px 0;
+        }
+
+        .cal-dia-btn {
+            border: 1px solid #ece6fa;
+            background: #ffffff;
+            color: #2a282f;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 4px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .cal-dia-btn:hover {
+            background: #efe9ff;
+            border-color: #8f6cf5;
+        }
+
+        .cal-dia-btn.seleccionado {
+            background: linear-gradient(135deg, #9b7bfa, #6b3ce0);
+            color: #ffffff;
+            border-color: transparent;
+        }
+
+        .opciones-caja-config {
+            background: #faf8ff;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #ebe3fc;
+            margin-top: 24px;
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout-pro {
+            margin-top: 20px;
+            width: 100%;
+            padding: 15px 18px;
+            background: linear-gradient(135deg, #9b7bfa, #6b3ce0);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(107, 60, 224, 0.25);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .btn-checkout-pro:hover {
+            filter: brightness(1.05);
+            transform: translateY(-1px);
+        }
+    </style>
+    <meta name="description" content="Finaliza tu pedido de Cubos de Misterio: datos de entrega, empaque y pago.">
+    <meta name="theme-color" content="#7b5df0">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%237b5df0%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2740%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial%27%3E?%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="cubos-ui.css">
+</head>
+<script src="varita.js"></script>
+
+<body>
+    <a class="skip-link" href="#contenido"></a>
+
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-box">?</div>
+            <div class="logo-text">
+                <span class="logo-line1">CUBOS DE</span>
+                <span class="logo-line2">MISTERIO</span>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <a href="portada.html">Inicio</a>
+            <a href="categorias.html">Categorías</a>
+            <a href="funcion.html">Cómo funciona</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="header-icons" style="display: flex; align-items: center; gap: 15px;">
+            <a href="carrito.html" class="icon-btn active" title="Formulario de Pedido">📋 Pedido</a>
+            <div id="contenedorUsuarioHeader"></div>
+        </div>
+    </header>
+
+    <main id="contenido" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+        <h2 style="font-size: 28px; font-weight: 800; margin-bottom: 25px; color: #2a282f;">📝 Formulario de Solicitud
+            de Pedido</h2>
+        <img class="carrito-banner" src="carrito-banner.svg" alt="" width="890" height="230" loading="lazy">
+
+        <div id="vistaCarritoLleno">
+            <div id="contenedorItemsCarrito"></div>
+
+            <div class="checkout-card">
+                <h3 class="checkout-section-title">📦 Datos del solicitante y entrega</h3>
+
+                <form id="formCheckout" action="carrito.php" method="POST">
+                    <input type="hidden" name="productos" id="productosJson">
+                    <input type="hidden" name="subtotal" id="subtotalHidden">
+                    <input type="hidden" name="total" id="totalHidden">
+
+                    <div class="grid-form">
+                        <div class="campo-form">
+                            <label for="nombreCliente">Nombre completo *</label>
+                            <input type="text" id="nombreCliente" name="nombreCliente" placeholder="Ej. Ana García"
+                                required>
+                        </div>
+                        <div class="campo-form">
+                            <label for="correoCliente">Correo electrónico *</label>
+                            <input type="email" id="correoCliente" name="correoCliente" placeholder="ana@ejemplo.com"
+                                required>
+                        </div>
+                        <div class="campo-form">
+                            <label for="telefonoCliente">Teléfono *</label>
+                            <input type="tel" id="telefonoCliente" name="telefonoCliente" placeholder="5512345678"
+                                maxlength="10" required>
+                        </div>
+                        <div class="campo-form full">
+                            <label for="direccionCliente">Dirección completa de entrega *</label>
+                            <input type="text" id="direccionCliente" name="direccionCliente"
+                                placeholder="Calle, número, colonia y ciudad" required>
+                        </div>
+                    </div>
+
+                    <h3 class="checkout-section-title" style="margin-top:25px;">📅 Calendario de fecha de entrega</h3>
+                    <div class="calendario-box">
+                        <div class="calendario-header">
+                            <div>
+                                <label for="fechaEntregaInput"
+                                    style="font-size: 13px; font-weight: 700; color: #3b354d; display: block; margin-bottom: 4px;">
+                                    Fecha deseada para recibir tu cubo *
+                                </label>
+                                <input type="date" id="fechaEntregaInput" name="fecha_entrega" required
+                                    style="padding: 10px 12px; border: 1px solid #d5cbf4; border-radius: 10px; font-family: inherit; font-size: 14px; color: #2a282f; background: #ffffff;">
+                            </div>
+                            <div class="calendario-atajos">
+                                <button type="button" class="btn-fecha-rapida" data-dias="2">En 2 días</button>
+                                <button type="button" class="btn-fecha-rapida" data-dias="5">En 5 días</button>
+                                <button type="button" class="btn-fecha-rapida" data-dias="7">En 1 semana</button>
+                            </div>
+                        </div>
+                        <div id="calendarioRapidoGrid" class="calendario-mini-grid"
+                            aria-label="Calendario de los próximos 14 días"></div>
+                    </div>
+
+                    <h3 class="checkout-section-title" style="margin-top:25px;">💳 Método de pago</h3>
+
+                    <div class="metodo-pago-selector" style="display: flex; gap: 15px; margin-bottom: 20px;">
+                        <button type="button" class="btn-metodo active" id="btnPagoTarjeta"
+                            onclick="cambiarMetodoPago('tarjeta')"
+                            style="flex: 1; padding: 12px; border: 2px solid #dcd3fc; background: #6b3ce0; color: #fff; font-weight: 700; border-radius: 12px; cursor: pointer;">Tarjeta
+                            de Crédito / Débito</button>
+                        <button type="button" class="btn-metodo" id="btnPagoEfectivo"
+                            onclick="cambiarMetodoPago('efectivo')"
+                            style="flex: 1; padding: 12px; border: 2px solid #dcd3fc; background: #f9f6ff; color: #6b3ce0; font-weight: 700; border-radius: 12px; cursor: pointer;">Pago
+                            en Efectivo (OXXO / Tiendas)</button>
+                    </div>
+
+                    <div id="pagoTarjetaCampos">
+                        <div class="grid-form">
+                            <div class="campo-form full">
+                                <label for="numTarjeta">Número de tarjeta *</label>
+                                <input type="text" id="numTarjeta" name="numTarjeta" placeholder="123456789012"
+                                    maxlength="12" required>
+                            </div>
+                            <div class="campo-form">
+                                <label for="fechaExp">Fecha expiración *</label>
+                                <input type="text" id="fechaExp" name="fecha_exp" placeholder="MM/AA" maxlength="5"
+                                    required>
+                            </div>
+                            <div class="campo-form">
+                                <label for="cvvInput">Código CVC / CVV *</label>
+                                <input type="password" id="cvvInput" name="cvv" placeholder="123" maxlength="3"
+                                    required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="pagoEfectivoCampos"
+                        style="display: none; background: #fdfaf6; padding: 20px; border-radius: 16px; border: 1px dashed #d8c29d; margin-bottom: 15px;">
+                        <p style="color: #2a282f; font-size: 14px; margin: 0 0 8px 0; font-weight: 700;">
+                            🏪 Pago en Efectivo en Tiendas de Conveniencia (OXXO, 7-Eleven, Farmacias y Abarrotes
+                            participantes)
+                        </p>
+                        <p style="color: #555; font-size: 13.5px; margin: 0; line-height: 1.5;">
+                            Al confirmar tu pedido generaremos una <strong>Ficha con Referencia de Pago de 14
+                                dígitos</strong>. Preséntala en caja en cualquier tienda participante dentro de las
+                            próximas <strong>48 horas</strong> para que tu cubo entre a preparación.
+                        </p>
+                    </div>
+
+                    <input type="hidden" name="metodo_pago_tipo" id="metodoPagoTipo" value="tarjeta">
+
+                    <div class="opciones-caja-config">
+                        <h4 style="font-size: 15px; color: #6b3ce0; margin-bottom: 15px;">⚙️ Opciones de Pedido y
+                            Confirmación</h4>
+
+                        <div class="campo-form" style="margin-bottom: 15px;">
+                            <label for="tipoEntrega"
+                                style="font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 4px;">Modalidad
+                                de Preparación y Envío *</label>
+                            <select id="tipoEntrega" name="tipoEntrega"
+                                style="padding: 10px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; background: white; width: 100%;">
+                                <option value="estandar">Preparación Estándar (Proceso regular · $50 MXN)</option>
+                                <option value="express">Preparación Prioritaria / Express (Armado inmediato y prioridad
+                                    · $90 MXN)</option>
+                            </select>
+                        </div>
+
+                        <div style="margin-bottom: 15px;">
+                            <label
+                                style="font-size: 12px; font-weight: 700; color: #555; display: block; margin-bottom: 6px;">Empaque
+                                de regalo *</label>
+                            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                                <label style="font-size: 13px; cursor: pointer;"><input type="radio" name="empaque"
+                                        value="Caja sellada estándar" checked> Caja sellada estándar</label>
+                                <label style="font-size: 13px; cursor: pointer;"><input type="radio" name="empaque"
+                                        value="Edición con moño decorativo"> Edición con moño decorativo</label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label
+                                style="font-size: 13px; cursor: pointer; display: flex; gap: 8px; align-items: center;">
+                                <input type="checkbox" name="terminos" required> Confirmo que los datos de envío son
+                                correctos y acepto los términos.
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 25px;">
+                        <div class="linea-resumen">
+                            <span>Subtotal</span>
+                            <span id="montoSubtotal">$0 MXN</span>
+                        </div>
+                        <div class="linea-resumen">
+                            <span>Costo de envío</span>
+                            <span id="montoEnvio">$50 MXN</span>
+                        </div>
+                        <div class="linea-resumen total">
+                            <span>Total a pagar</span>
+                            <span id="montoTotal">$0 MXN</span>
+                        </div>
+
+                        <button type="submit" class="btn-checkout-pro">
+                            Enviar y Registrar Pedido →
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="vistaCarritoVacio" style="display: none; text-align: center; padding: 50px 20px;">
+            <div style="font-size: 60px; margin-bottom: 15px;">📋</div>
+            <h3>No hay ningún pedido en proceso</h3>
+            <p style="color: #666; margin-top: 8px;">Selecciona un cubo de misterio para llenar el formulario.</p>
+            <a href="categorias.html"
+                style="display: inline-block; text-decoration: none; margin-top: 20px; padding: 12px 25px; background: #937bf9; color: white; border-radius: 8px; font-weight: bold;">Ver
+                Categorías</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        (function () {
+            var fechaInput = document.getElementById('fechaEntregaInput');
+            var gridCal = document.getElementById('calendarioRapidoGrid');
+
+            function formatoISO(fecha) {
+                var y = fecha.getFullYear();
+                var m = String(fecha.getMonth() + 1).padStart(2, '0');
+                var d = String(fecha.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + d;
+            }
+
+            function fechaDesdeHoy(dias) {
+                var d = new Date();
+                d.setHours(12, 0, 0, 0);
+                d.setDate(d.getDate() + dias);
+                return d;
+            }
+
+            function pintarCalendario() {
+                if (!gridCal || !fechaInput) return;
+                gridCal.innerHTML = '';
+                var diasSemana = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+                diasSemana.forEach(function (nombreDia) {
+                    var el = document.createElement('div');
+                    el.className = 'cal-dia-nombre';
+                    el.textContent = nombreDia;
+                    gridCal.appendChild(el);
+                });
+
+                var base = new Date();
+                base.setHours(12, 0, 0, 0);
+                for (var i = 0; i < base.getDay(); i++) {
+                    gridCal.appendChild(document.createElement('div'));
+                }
+
+                for (var d = 0; d < 14; d++) {
+                    var fechaObj = fechaDesdeHoy(d);
+                    var iso = formatoISO(fechaObj);
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'cal-dia-btn' + (fechaInput.value === iso ? ' seleccionado' : '');
+                    btn.textContent = fechaObj.getDate() + '/' + (fechaObj.getMonth() + 1);
+                    btn.title = 'Elegir ' + iso;
+                    btn.addEventListener('click', (function (valorIso) {
+                        return function () {
+                            fechaInput.value = valorIso;
+                            pintarCalendario();
+                        };
+                    })(iso));
+                    gridCal.appendChild(btn);
+                }
+            }
+
+            function iniciarCalendario() {
+                if (!fechaInput) return;
+                var hoyIso = formatoISO(fechaDesdeHoy(0));
+                fechaInput.min = hoyIso;
+                if (!fechaInput.value) {
+                    fechaInput.value = formatoISO(fechaDesdeHoy(3));
+                }
+                pintarCalendario();
+
+                fechaInput.addEventListener('change', function () {
+                    if (fechaInput.value < hoyIso) fechaInput.value = hoyIso;
+                    pintarCalendario();
+                });
+
+                document.querySelectorAll('.btn-fecha-rapida').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        var dias = Number(btn.getAttribute('data-dias') || 3);
+                        fechaInput.value = formatoISO(fechaDesdeHoy(dias));
+                        pintarCalendario();
+                    });
+                });
+            }
+
+            iniciarCalendario();
+        })();
+    </script>
+    <script>
+        (function () {
+            var tipoEntregaEl = document.getElementById('tipoEntrega');
+            var montoEnvioEl = document.getElementById('montoEnvio');
+            var montoTotalEl = document.getElementById('montoTotal');
+
+            function actualizarEnvioVisual() {
+                var envio = (tipoEntregaEl && tipoEntregaEl.value === 'express') ? 90 : 50;
+                if (montoEnvioEl) montoEnvioEl.textContent = '$' + envio + ' MXN';
+                var items = [];
+                try { items = JSON.parse(localStorage.getItem('cubos_carrito')) || []; } catch (e) { }
+                var sub = 0;
+                items.forEach(function (i) { sub += Number(i.precio) * Number(i.cantidad); });
+                if (montoTotalEl) montoTotalEl.textContent = '$' + (sub + envio) + ' MXN';
+            }
+
+            if (tipoEntregaEl) {
+                tipoEntregaEl.addEventListener('change', actualizarEnvioVisual);
+            }
+
+            document.getElementById('formCheckout').addEventListener('submit', function (e) {
+                var items = [];
+                try { items = JSON.parse(localStorage.getItem('cubos_carrito')) || []; } catch (x) { }
+                if (!items.length) {
+                    e.preventDefault();
+                    avisoPro({
+                        tipo: 'info',
+                        titulo: 'Tu pedido está vacío',
+                        mensaje: 'Elige una categoría para comenzar tu pedido.',
+                        boton: 'Ver categorías',
+                        alCerrar: function () { window.location.href = 'categorias.html'; }
+                    });
+                    return;
+                }
+                var envio = (tipoEntregaEl && tipoEntregaEl.value === 'express') ? 90 : 50;
+                var sub = 0;
+                items.forEach(function (i) { sub += Number(i.precio) * Number(i.cantidad); });
+                document.getElementById('productosJson').value = JSON.stringify(items);
+                document.getElementById('subtotalHidden').value = sub;
+                document.getElementById('totalHidden').value = sub + envio;
+            });
+
+            setTimeout(actualizarEnvioVisual, 50);
+        })();
+    </script>
+    <script>
+        
+        (function () {
+            const reglas = [
+                {
+                    sel: '#nombreCliente', fn: v => {
+                        if (!v) return 'Escribe tu nombre.';
+                        if (/[^a-zA-ZáéíóúÁÉÍÓÚñÑ\s]/.test(v)) return 'Este recuadro solo acepta letras y espacios.';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#correoCliente', fn: v => {
+                        if (!v) return 'Escribe tu correo.';
+                        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Escribe un correo válido (ej. ana@ejemplo.com).';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#telefonoCliente', fn: v => {
+                        if (!v) return 'Escribe tu teléfono.';
+                        if (/\D/.test(v)) return 'Solo se aceptan números.';
+                        if (v.length !== 10) return 'Debe tener 10 dígitos (llevas ' + v.length + ').';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#direccionCliente', fn: v => {
+                        if (!v) return 'Escribe tu dirección.';
+                        if (/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ\s.,#-]/.test(v)) return 'Solo letras, números y . , # -';
+                        return '';
+                    }
+                },
+                {
+                    sel: '#numTarjeta', fn: v => {
+                        if (!v) return 'Escribe el número de tarjeta.';
+                        if (/\D/.test(v)) return 'Solo se aceptan números.';
+                        if (v.length !== 12) return 'Debe tener 12 dígitos (llevas ' + v.length + ').';
+                        return '';
+                    }
+                },
+                {
+                    sel: 'input[name="fecha_exp"]', fn: v => {
+                        if (!v) return 'Escribe la fecha de expiración.';
+                        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(v)) return 'Usa el formato MM/AA (ejemplo: 12/27).';
+                        return '';
+                    }
+                },
+                {
+                    sel: 'input[name="cvv"]', fn: v => {
+                        if (!v) return 'Escribe el código CVV.';
+                        if (/\D/.test(v)) return 'Solo se aceptan números.';
+                        if (v.length !== 3) return 'Debe tener 3 dígitos (llevas ' + v.length + ').';
+                        return '';
+                    }
+                }
+            ];
+
+            function mensajeDe(input) {
+                let m = input.parentNode.querySelector('.msg-tiempo-real');
+                if (!m) {
+                    m = document.createElement('div');
+                    m.className = 'msg-tiempo-real';
+                    m.style.cssText = 'display:block;box-sizing:border-box;height:34px;margin-top:4px;font-size:12px;line-height:16px;font-weight:600;';
+                    input.insertAdjacentElement('afterend', m);
+                }
+                return m;
+            }
+
+            function revisar(input, regla) {
+                const m = mensajeDe(input);
+                const error = regla.fn(input.value.trim());
+                if (error) {
+                    m.textContent = '⚠️ ' + error;
+                    m.style.color = '#d32f2f';
+                    input.style.borderColor = '#d32f2f';
+                } else {
+                    m.textContent = '✅ Correcto';
+                    m.style.color = '#1b7a3d';
+                    input.style.borderColor = '#2e9e55';
+                }
+            }
+
+            function manejar(e) {
+                const input = e.target;
+                if (!input || input.tagName !== 'INPUT') return;
+                for (const regla of reglas) {
+                    if (input.matches(regla.sel)) {
+                        if (e.type === 'blur' && input.value === '') return;
+                        revisar(input, regla);
+                        return;
+                    }
+                }
+            }
+
+            document.addEventListener('input', manejar, true);
+            document.addEventListener('blur', manejar, true);
+        })();
+    </script>
+    <script>
+        (function () {
+            if (window.avisoPro) return;
+            var ICONOS = {
+                exito: { color: '#22a06b', fondo: '#e4f6ee', svg: '<path d="M5 12.5l4.5 4.5L19 7.5" />' },
+                error: { color: '#e5484d', fondo: '#fdeaea', svg: '<path d="M7 7l10 10M17 7L7 17" />' },
+                aviso: { color: '#e08a00', fondo: '#fff3dc', svg: '<path d="M12 6.5v7M12 17.2v.3" />' },
+                info: { color: '#7b5df0', fondo: '#efeafe', svg: '<path d="M12 11v6M12 7.3v.3" />' }
+            };
+            var CSS = '.avp-fondo{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(42,40,47,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.avp-caja{position:relative;overflow:hidden;width:100%;max-width:420px;background:#fff;border-radius:24px;padding:34px 28px 26px;text-align:center;font-family:"Plus Jakarta Sans",sans-serif;box-shadow:0 28px 70px rgba(123,93,240,.35)}.avp-icono{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center}.avp-icono svg{width:34px;height:34px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.avp-titulo{margin:0 0 8px;font-size:21px;font-weight:800;color:#2a282f}.avp-texto{margin:0;font-size:14.5px;line-height:1.6;color:#6a6670;white-space:pre-line}.avp-boton{display:block;width:100%;margin-top:24px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,#a48cfb,#7b5df0)}';
+            window.avisoPro = function (o) {
+                o = o || {};
+                if (!document.getElementById('avp-estilos')) {
+                    var s = document.createElement('style'); s.id = 'avp-estilos'; s.textContent = CSS; document.head.appendChild(s);
+                }
+                var ic = ICONOS[ICONOS[o.tipo] ? o.tipo : 'info'];
+                var fondo = document.createElement('div'); fondo.className = 'avp-fondo';
+                var caja = document.createElement('div'); caja.className = 'avp-caja';
+                var icono = document.createElement('div'); icono.className = 'avp-icono'; icono.style.background = ic.fondo;
+                icono.innerHTML = '<svg viewBox="0 0 24 24" stroke="' + ic.color + '">' + ic.svg + '</svg>';
+                var t = document.createElement('h2'); t.className = 'avp-titulo'; t.textContent = o.titulo || '';
+                caja.appendChild(icono); caja.appendChild(t);
+                if (o.mensaje) { var p = document.createElement('p'); p.className = 'avp-texto'; p.textContent = o.mensaje; caja.appendChild(p); }
+                var b = document.createElement('button'); b.type = 'button'; b.className = 'avp-boton'; b.textContent = o.boton || 'Aceptar';
+                caja.appendChild(b); fondo.appendChild(caja); document.body.appendChild(fondo); b.focus();
+                function cerrar() { if (fondo.parentNode) fondo.parentNode.removeChild(fondo); if (typeof o.alCerrar === 'function') o.alCerrar(); }
+                b.addEventListener('click', cerrar);
+                fondo.addEventListener('click', function (e) { if (e.target === fondo) cerrar(); });
+            };
+        })();
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch('obtener_sesion.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.login) {
+                        // Autocompleta los campos si el usuario inició sesión
+                        const inputNombre = document.getElementById('nombreCliente');
+                        const inputCorreo = document.getElementById('correoCliente');
+                        const inputTelefono = document.getElementById('telefonoCliente');
+
+                        if (inputNombre && data.nombre) inputNombre.value = data.nombre;
+                        if (inputCorreo && data.correo) inputCorreo.value = data.correo;
+                        if (inputTelefono && data.telefono) inputTelefono.value = data.telefono;
+                    }
+                })
+                .catch(error => console.log('No hay sesión activa o error al cargar datos'));
+        });
+    </script>
+
+    <script>
+        function cambiarMetodoPago(tipo) {
+            const btnTarjeta = document.getElementById('btnPagoTarjeta');
+            const btnEfectivo = document.getElementById('btnPagoEfectivo');
+            const divTarjeta = document.getElementById('pagoTarjetaCampos');
+            const divEfectivo = document.getElementById('pagoEfectivoCampos');
+            const inputTipo = document.getElementById('metodoPagoTipo');
+            const inputsTarjeta = divTarjeta.querySelectorAll('input');
+
+            if (tipo === 'tarjeta') {
+                btnTarjeta.style.background = '#6b3ce0';
+                btnTarjeta.style.color = '#fff';
+                btnEfectivo.style.background = '#f9f6ff';
+                btnEfectivo.style.color = '#6b3ce0';
+                divTarjeta.style.display = 'block';
+                divEfectivo.style.display = 'none';
+                inputTipo.value = 'tarjeta';
+
+                inputsTarjeta.forEach(i => {
+                    i.disabled = false;
+                    i.setAttribute('required', 'required');
+                });
+            } else {
+                btnEfectivo.style.background = '#6b3ce0';
+                btnEfectivo.style.color = '#fff';
+                btnTarjeta.style.background = '#f9f6ff';
+                btnTarjeta.style.color = '#6b3ce0';
+                divTarjeta.style.display = 'none';
+                divEfectivo.style.display = 'block';
+                inputTipo.value = 'efectivo';
+
+                inputsTarjeta.forEach(i => {
+                    i.removeAttribute('required');
+                    i.disabled = true;
+                    i.value = '';
+                });
+            }
+        }
+    </script>
+
+</body>
+
+</html>

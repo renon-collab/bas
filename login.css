@@ -1,0 +1,242 @@
+/* --- FONDO GENERAL EN TONOS PASTEL DULCES --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff5c0 0%, #ffd3e2 50%, #e3cbfd 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* --- TARJETA PRINCIPAL HORIZONTAL --- */
+.login-container-horizontal {
+    background: linear-gradient(135deg, #fffdf0 0%, #fff0f5 50%, #f4ebff 100%);
+    padding: 35px 40px;
+    border-radius: 32px;
+    box-shadow: 0 20px 45px rgba(180, 130, 210, 0.25);
+    width: 100%;
+    max-width: 920px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 35px;
+    align-items: center;
+    box-sizing: border-box;
+    border: 2px solid #ffffff;
+}
+
+/* --- PANEL IZQUIERDO --- */
+.brand-panel {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.cubo-portada-badge {
+    width: 75px;
+    height: 75px;
+    background: linear-gradient(135deg, #9b72cf, #c084fc);
+    border-radius: 22px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 25px rgba(155, 114, 207, 0.4);
+    transform: rotate(6deg);
+    position: relative;
+}
+
+.signo-interrogacion {
+    color: #ffffff;
+    font-size: 38px;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+}
+
+.estrella {
+    position: absolute;
+    font-size: 14px;
+}
+.estrella.e1 { top: -5px; right: -8px; }
+.estrella.e2 { bottom: 2px; left: -8px; }
+
+.login-header h2 {
+    margin: 0 0 4px 0;
+    color: #382b47;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.texto-lettering {
+    font-family: 'Caveat', cursive;
+    font-size: 38px;
+    color: #9055e8;
+    font-weight: 700;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+.login-header p {
+    color: #726280;
+    font-size: 13px;
+    margin: 0 0 20px 0;
+}
+
+.action-panel {
+    width: 100%;
+}
+
+/* --- PANEL DERECHO --- */
+.fields-panel {
+    flex: 1.3;
+    min-width: 320px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.form-row .input-group {
+    flex: 1;
+    min-width: 150px;
+}
+
+.input-group {
+    margin-bottom: 14px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    color: #4a3a5c;
+    font-size: 12.5px;
+}
+
+.input-group input, 
+.input-group select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #ebd8ff;
+    border-radius: 12px;
+    font-size: 13.5px;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    background: #fffdf5;
+    color: #333;
+    font-family: 'Poppins', sans-serif;
+}
+
+.input-group input:focus, 
+.input-group select:focus {
+    border-color: #b572f5;
+    background: #ffffff;
+    outline: none;
+    box-shadow: 0 0 8px rgba(181, 114, 245, 0.3);
+}
+
+.radio-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #4a3a5c;
+}
+
+.radio-group label {
+    font-weight: normal;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.radio-group input {
+    accent-color: #9055e8;
+}
+
+/* --- CHECKBOX Y BOTONES --- */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 15px 0 20px 0;
+    font-size: 12.5px;
+    color: #554466;
+    text-align: left;
+    background: rgba(255, 235, 242, 0.6);
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px dashed #f3c2d3;
+}
+
+.checkbox-group input {
+    cursor: pointer;
+    width: 17px;
+    height: 17px;
+    accent-color: #9055e8;
+    margin-top: 2px;
+}
+
+.checkbox-group label {
+    margin: 0;
+    font-weight: 500;
+    cursor: pointer;
+    line-height: 1.35;
+}
+
+.btn-submit {
+    width: 100%;
+    background: linear-gradient(135deg, #a862ea, #8442d5);
+    color: white;
+    border: none;
+    padding: 13px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 6px 18px rgba(144, 85, 232, 0.35);
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(135deg, #974fe0, #7331c4);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(144, 85, 232, 0.45);
+}
+
+.login-footer {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 12.5px;
+}
+
+.login-footer a {
+    color: #9055e8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+#errorFormularioBox {
+    background: #ffe3e3;
+    color: #cf2a2a;
+    border: 1px solid #f8b4b4;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 12.5px;
+    text-align: center;
+}

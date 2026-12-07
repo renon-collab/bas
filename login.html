@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Cubos de Misterio</title>
+    <link rel="stylesheet" href="login.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+<script src="varita.js"></script>
+
+<body>
+
+    <div class="login-container-horizontal">
+
+        <div class="brand-panel">
+            <div class="cubo-portada-badge">
+                <span class="signo-interrogacion">?</span>
+                <span class="estrella e1">✨</span>
+                <span class="estrella e2">✨</span>
+            </div>
+
+            <div class="login-header">
+                <h2>CUBOS DE <span class="texto-lettering">Misterio</span></h2>
+                <p>Accede a tu cuenta</p>
+            </div>
+
+            <div class="action-panel">
+                <button type="submit" form="formLogin" class="btn-submit">aceptar →</button>
+
+                <div class="login-footer">
+                    <p>¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="fields-panel">
+            <form id="formLogin" action="login.php" method="POST" novalidate>
+                <div class="input-group">
+                    <label for="correoLogin">Correo Electrónico</label>
+                    <input type="email" name="correo" id="correoLogin" placeholder="tu.correo@ejemplo.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="passwordLogin">Contraseña</label>
+                    <input type="password" name="password" id="passwordLogin" placeholder="Mínimo 6 caracteres" required
+                        minlength="6">
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        /* Mensajes instantáneos con altura fija para que las cajas de texto nunca se desplacen */
+        (function () {
+            const reglas = [
+                {
+                    sel: '#correoLogin',
+                    fn: v => {
+                        if (!v) return 'Escribe tu correo.';
+                        if (!v.includes('@')) return 'Falta el símbolo @ (ej. ana@ejemplo.com).';
+                        const dom = v.split('@')[1] || '';
+                        if (!dom) return 'Falta el dominio después del @ (ej. ejemplo.com).';
+                        if (!dom.includes('.')) return 'Falta el punto en el dominio (ej. ejemplo.com).';
+                        if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(v)) {
+                            return 'Revisa el formato del correo (ej. usuario@dominio.com).';
+                        }
+                        return '';
+                    }
+                },
+                {
+                    sel: '#passwordLogin',
+                    fn: v => {
+                        if (!v) return 'Escribe tu contraseña.';
+                        if (v.length < 6) return 'La contraseña debe tener mínimo 6 caracteres (llevas ' + v.length + ').';
+                        return '';
+                    }
+                }
+            ];
+
+            function mensajeDe(input) {
+                let m = input.parentNode.querySelector('.msg-tiempo-real');
+                if (!m) {
+                    m = document.createElement('div');
+                    m.className = 'msg-tiempo-real';
+                    m.style.cssText = 'display:block;box-sizing:border-box;height:34px;overflow:hidden;margin-top:4px;font-size:12px;line-height:16px;font-weight:600;';
+                    input.insertAdjacentElement('afterend', m);
+                }
+                return m;
+            }
+
+            function preparar() {
+                reglas.forEach(r => {
+                    document.querySelectorAll(r.sel).forEach(input => mensajeDe(input));
+                });
+            }
+
+            function revisar(input, regla) {
+                const m = mensajeDe(input);
+                const error = regla.fn(input.value.trim());
+                if (error) {
+                    m.textContent = '⚠️ ' + error;
+                    m.style.color = '#d32f2f';
+                    input.style.borderColor = '#d32f2f';
+                } else {
+                    m.textContent = '✅ Correcto';
+                    m.style.color = '#1b7a3d';
+                    input.style.borderColor = '#2e9e55';
+                }
+            }
+
+            function manejar(e) {
+                const input = e.target;
+                if (!input || input.tagName !== 'INPUT') return;
+                for (const regla of reglas) {
+                    if (input.matches(regla.sel)) {
+                        if (e.type === 'blur' && input.value === '') return;
+                        revisar(input, regla);
+                        return;
+                    }
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', preparar);
+            } else {
+                preparar();
+            }
+
+            document.addEventListener('input', manejar, true);
+            document.addEventListener('blur', manejar, true);
+        })();
+    </script>
+
+    <script>
+        (function () {
+            if (window.avisoPro) return;
+
+            var ICONOS = {
+                exito: { color: '#22a06b', fondo: '#e4f6ee', svg: '<path d="M5 12.5l4.5 4.5L19 7.5" />' },
+                error: { color: '#e5484d', fondo: '#fdeaea', svg: '<path d="M7 7l10 10M17 7L7 17" />' },
+                aviso: { color: '#e08a00', fondo: '#fff3dc', svg: '<path d="M12 6.5v7M12 17.2v.3" />' },
+                info: { color: '#7b5df0', fondo: '#efeafe', svg: '<path d="M12 11v6M12 7.3v.3" />' }
+            };
+
+            var CSS = '' +
+                '.avp-fondo{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;' +
+                'background:rgba(42,40,47,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:avp-fade .2s ease-out}' +
+                '.avp-caja{position:relative;overflow:hidden;width:100%;max-width:420px;background:#fff;border-radius:24px;padding:34px 28px 26px;' +
+                'text-align:center;font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;' +
+                'box-shadow:0 28px 70px rgba(123,93,240,.35),0 4px 14px rgba(0,0,0,.08);animation:avp-pop .28s cubic-bezier(.2,.9,.3,1.2)}' +
+                '.avp-icono{width:68px;height:68px;margin:0 auto 18px;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:avp-icono .45s .1s both cubic-bezier(.2,.9,.3,1.3)}' +
+                '.avp-icono svg{width:34px;height:34px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}' +
+                '.avp-titulo{margin:0 0 8px;font-size:21px;font-weight:800;color:#2a282f;line-height:1.25}' +
+                '.avp-texto{margin:0;font-size:14.5px;line-height:1.6;color:#6a6670;white-space:pre-line}' +
+                '.avp-detalle{margin:12px 0 0;font-size:11.5px;color:#a09ca8;word-break:break-word}' +
+                '.avp-boton{display:block;width:100%;margin-top:24px;padding:14px 18px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:#fff;' +
+                'background:linear-gradient(135deg,#a48cfb,#7b5df0);box-shadow:0 10px 22px rgba(123,93,240,.35);transition:transform .15s,box-shadow .15s}' +
+                '.avp-boton:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(123,93,240,.42)}' +
+                '.avp-boton:focus-visible{outline:3px solid rgba(123,93,240,.4);outline-offset:3px}' +
+                '.avp-barra{position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:left;background:linear-gradient(90deg,#a48cfb,#7b5df0);animation:avp-barra linear forwards}' +
+                '@keyframes avp-fade{from{opacity:0}to{opacity:1}}' +
+                '@keyframes avp-pop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}' +
+                '@keyframes avp-icono{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}' +
+                '@keyframes avp-barra{from{transform:scaleX(1)}to{transform:scaleX(0)}}';
+
+            function estilos() {
+                if (document.getElementById('avp-estilos')) return;
+                var s = document.createElement('style');
+                s.id = 'avp-estilos';
+                s.textContent = CSS;
+                document.head.appendChild(s);
+            }
+
+            function texto(el, valor) { el.textContent = valor == null ? '' : String(valor); return el; }
+
+            window.avisoPro = function (o) {
+                o = o || {};
+                estilos();
+                var tipo = ICONOS[o.tipo] ? o.tipo : 'info';
+                var ic = ICONOS[tipo];
+                var cerrado = false, timer = null, previo = document.activeElement;
+
+                var fondo = document.createElement('div');
+                fondo.className = 'avp-fondo';
+                var caja = document.createElement('div');
+                caja.className = 'avp-caja';
+                caja.setAttribute('role', 'alertdialog');
+                caja.setAttribute('aria-modal', 'true');
+                caja.setAttribute('aria-labelledby', 'avp-t');
+
+                var icono = document.createElement('div');
+                icono.className = 'avp-icono';
+                icono.style.background = ic.fondo;
+                icono.innerHTML = '<svg viewBox="0 0 24 24" stroke="' + ic.color + '" aria-hidden="true">' + ic.svg + '</svg>';
+
+                var t = texto(document.createElement('h2'), o.titulo || '');
+                t.className = 'avp-titulo'; t.id = 'avp-t';
+                caja.appendChild(icono); caja.appendChild(t);
+                if (o.mensaje) caja.appendChild(texto(Object.assign(document.createElement('p'), { className: 'avp-texto' }), o.mensaje));
+                if (o.detalle) caja.appendChild(texto(Object.assign(document.createElement('p'), { className: 'avp-detalle' }), o.detalle));
+
+                var b = texto(document.createElement('button'), o.boton || 'Aceptar');
+                b.type = 'button'; b.className = 'avp-boton';
+                caja.appendChild(b);
+
+                if (o.auto > 0) {
+                    var barra = document.createElement('div');
+                    barra.className = 'avp-barra';
+                    barra.style.animationDuration = o.auto + 'ms';
+                    caja.appendChild(barra);
+                }
+                fondo.appendChild(caja);
+                document.body.appendChild(fondo);
+                b.focus();
+
+                function cerrar() {
+                    if (cerrado) return;
+                    cerrado = true;
+                    clearTimeout(timer);
+                    document.removeEventListener('keydown', tecla, true);
+                    if (fondo.parentNode) fondo.parentNode.removeChild(fondo);
+                    try { if (previo && previo.focus) previo.focus(); } catch (e) { }
+                    if (typeof o.alCerrar === 'function') o.alCerrar();
+                }
+                function tecla(e) {
+                    if (e.key === 'Escape') { e.preventDefault(); cerrar(); }
+                    else if (e.key === 'Tab') { e.preventDefault(); b.focus(); }
+                }
+                document.addEventListener('keydown', tecla, true);
+                b.addEventListener('click', cerrar);
+                if (o.auto > 0) timer = setTimeout(cerrar, o.auto);
+                return { cerrar: cerrar };
+            };
+        })();
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById("formLogin");
+            const correoInput = document.getElementById("correoLogin");
+            const passInput = document.getElementById("passwordLogin");
+            if (!form) return;
+
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+
+                const correo = correoInput ? correoInput.value.trim() : "";
+                const password = passInput ? passInput.value : "";
+
+                if (!correo || !password) {
+                    avisoPro({
+                        tipo: "aviso",
+                        titulo: "Faltan datos",
+                        mensaje: "Escribe tu correo y contraseña para iniciar sesión."
+                    });
+                    return;
+                }
+
+                try {
+                    const cuerpo = new URLSearchParams();
+                    cuerpo.append("correo", correo);
+                    cuerpo.append("password", password);
+
+                    const resp = await fetch("login.php", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                        body: cuerpo.toString(),
+                        credentials: "same-origin"
+                    });
+
+                    const texto = await resp.text();
+                    let datos;
+                    try {
+                        datos = JSON.parse(texto);
+                    } catch {
+                        avisoPro({
+                            tipo: "error",
+                            titulo: "Respuesta inválida",
+                            mensaje: "El servidor no devolvió JSON válido.",
+                            detalle: texto
+                        });
+                        return;
+                    }
+
+                    if (!datos.ok) {
+                        avisoPro({
+                            tipo: "error",
+                            titulo: "No se pudo iniciar sesión",
+                            mensaje: datos.mensaje || "Correo o contraseña incorrectos."
+                        });
+                        return;
+                    }
+                    // Guardamos los datos del usuario en el navegador
+                    localStorage.setItem("usuarioLogueado", JSON.stringify({
+                        nombre: datos.nombre || "",
+                        correo: correo
+                    }));
+
+                    const rol = String(datos.tipo_usuario || "").trim().toLowerCase();
+                    const esAdmin = rol === "administrador";
+                    const destino = esAdmin ? "admin.php" : (datos.redirect || "categorias.html");
+                    const saludo = datos.nombre
+                        ? (esAdmin
+                            ? `Hola ${datos.nombre}, te llevamos al panel administrativo.`
+                            : `Hola ${datos.nombre}, te llevamos a tu sección.`)
+                        : (esAdmin
+                            ? "Te llevamos al panel administrativo."
+                            : "Te llevamos a tu sección.");
+
+                    avisoPro({
+                        tipo: "exito",
+                        titulo: "Bienvenido de nuevo",
+                        mensaje: saludo,
+                        auto: 1400,
+                        alCerrar: () => {
+                            window.location.href = destino;
+                        }
+                    });
+                } catch {
+                    avisoPro({
+                        tipo: "error",
+                        titulo: "Sin conexión",
+                        mensaje: "No se pudo conectar con login.php. Verifica que Apache y MySQL estén encendidos en XAMPP."
+                    });
+                }
+            }, true);
+        });
+    </script>
+</body>
+
+</html>

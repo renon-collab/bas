@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cubos de Misterio - Inicio</title>
+    <link rel="stylesheet" href="portada.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+<script src="varita.js"></script>
+
+<body>
+
+    <!-- HEADER / BARRA DE NAVEGACIÓN -->
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-box">?</div>
+            <div class="logo-text">
+                <span class="logo-line1">CUBOS DE</span>
+                <span class="logo-line2">MISTERIO</span>
+            </div>
+        </div>
+
+
+    </header>
+
+    <main class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-dark">CUBOS DE</span>
+                <span class="title-purple">MISTERIO</span>
+            </h1>
+            <p class="hero-subtitle">Más que una caja,<br>es una experiencia</p>
+            <a href="login.html" class="btn-descubrir">Iniciar sesión →</a>
+            <p class="link-registro">
+                ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+            </p>
+        </div>
+
+        <div class="hero-visual">
+            <div class="cubo-escena" id="cuboEscena" tabindex="0" role="img"
+                aria-label="Caja misteriosa en 3D. Arrástrala para girarla y pasa el mouse para ver productos que pueden venir dentro.">
+
+                <div class="cubo-aura"></div>
+                <div class="cubo-sombra"></div>
+
+                <span class="sparkle chispa-a">✦</span>
+                <span class="sparkle chispa-b">✦</span>
+                <span class="sparkle chispa-c">✦</span>
+
+                <div class="cubo-perspectiva">
+                    <div class="cubo-3d" id="cubo3d">
+                        <div class="cara cara-frente"><span class="cubo-symbol">?</span></div>
+                        <div class="cara cara-atras"><span class="cubo-symbol">?</span></div>
+                        <div class="cara cara-derecha"><span class="cubo-symbol">?</span></div>
+                        <div class="cara cara-izquierda"><span class="cubo-symbol">?</span></div>
+                        <div class="cara cara-arriba"><span class="cubo-symbol">?</span></div>
+                        <div class="cara cara-abajo"><span class="cubo-symbol">?</span></div>
+                    </div>
+                </div>
+
+                <!-- Productos que podrían venir en las cajas (puedes cambiar emoji y nombre) -->
+                <div class="cubo-productos" aria-hidden="true">
+                    <div class="producto-flota" style="--x: -160px; --y: -140px; --i: 0;">
+                        <div class="producto-burbuja">
+                            <span class="emoji">🍿</span>
+                            <span class="nombre">Palomitas</span>
+                        </div>
+                    </div>
+                    <div class="producto-flota" style="--x: 0px; --y: -185px; --i: 1;">
+                        <div class="producto-burbuja">
+                            <span class="emoji">🎈</span>
+                            <span class="nombre">Globos</span>
+                        </div>
+                    </div>
+                    <div class="producto-flota" style="--x: 160px; --y: -140px; --i: 2;">
+                        <div class="producto-burbuja">
+                            <span class="emoji">🎲</span>
+                            <span class="nombre">Juegos de mesa</span>
+                        </div>
+                    </div>
+                    <div class="producto-flota" style="--x: -180px; --y: 0px; --i: 3;">
+                        <div class="producto-burbuja">
+                            <span class="emoji">🧸</span>
+                            <span class="nombre">Peluches</span>
+                        </div>
+                    </div>
+                    <div class="producto-flota" style="--x: 180px; --y: 0px; --i: 4;">
+                        <div class="producto-burbuja">
+                            <span class="emoji">🕯️</span>
+                            <span class="nombre">Velas aromáticas</span>
+                        </div>
+                    </div>
+                    <div class="producto-flota" style="--x: -150px; --y: 140px; --i: 5;">
+                        <div class="producto-burbuja">
+                            <span class="emoji">🧩</span>
+                            <span class="nombre">Rompecabezas</span>
+                        </div>
+                    </div>
+                    <div class="producto-flota" style="--x: 150px; --y: 140px; --i: 6;">
+                        <div class="producto-burbuja">
+                            <span class="emoji">🍫</span>
+                            <span class="nombre">Chocolates</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="cubo-ayuda">Arrastra para girar la caja</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECCIÓN DE BENEFICIOS -->
+    <section class="features-section">
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">👥</span>
+                <p>Conecta con tu gente</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⭐</span>
+                <p>Experiencias únicas</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💛</span>
+                <p>Para todas las ocasiones</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🌱</span>
+                <p>Apoya la convivencia real</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>👨‍💻 Desarrolladores</h3>
+                <p style="font-size: 12px; line-height: 1.4;">
+                    Cuahutecatl Gallegos Angel Gabriel<br>
+                    Pastrana Hernandez Renata<br>
+                    Xochitiotzi Tzompantzi Sandra Paola
+                </p>
+            </div>
+
+            <div class="footer-section">
+                <h3>📞 Contacto</h3>
+                <p>246 000 0000</p>
+                <p style="margin-top: 4px;">Cajas.misterio01@gmail.com</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>📸 Síguenos</h3>
+                <div class="footer-socials">
+                    <a href="https://instagram.com" target="_blank" class="footer-btn"
+                        aria-label="Instagram">@CajasMistery</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CAJA 3D: girar con el mouse o el dedo -->
+    <script>
+        (function () {
+            const escena = document.getElementById('cuboEscena');
+            const cubo = document.getElementById('cubo3d');
+            if (!escena || !cubo) return;
+
+            const ANGULO_X_REPOSO = -22;
+            const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            let rotX = ANGULO_X_REPOSO;
+            let rotY = 32;
+            let velX = 0;
+            let velY = 0;
+            let arrastrando = false;
+            let sobreCubo = false;
+            let ultimoX = 0;
+            let ultimoY = 0;
+
+            function limitar(valor, max) {
+                return Math.max(-max, Math.min(max, valor));
+            }
+
+            function pintar() {
+                cubo.style.transform = 'rotateX(' + rotX + 'deg) rotateY(' + rotY + 'deg)';
+            }
+
+            function bucle() {
+                if (!arrastrando) {
+                    const velReposo = sinMovimiento ? 0 : (sobreCubo ? 0.12 : 0.35);
+                    rotY += velY;
+                    rotX += velX;
+                    velY += (velReposo - velY) * 0.04;
+                    velX *= 0.92;
+                    if (Math.abs(velX) < 0.02) {
+                        rotX += (ANGULO_X_REPOSO - rotX) * 0.03;
+                    }
+                    pintar();
+                }
+                requestAnimationFrame(bucle);
+            }
+
+            escena.addEventListener('pointerdown', function (e) {
+                arrastrando = true;
+                ultimoX = e.clientX;
+                ultimoY = e.clientY;
+                velX = 0;
+                velY = 0;
+                escena.classList.add('arrastrando');
+                try { escena.setPointerCapture(e.pointerId); } catch (err) { }
+            });
+
+            escena.addEventListener('pointermove', function (e) {
+                if (!arrastrando) return;
+                const dx = e.clientX - ultimoX;
+                const dy = e.clientY - ultimoY;
+                ultimoX = e.clientX;
+                ultimoY = e.clientY;
+                rotY += dx * 0.5;
+                rotX -= dy * 0.5;
+                velY = limitar(dx * 0.5, 25);
+                velX = limitar(-dy * 0.5, 25);
+                pintar();
+            });
+
+            function soltar() {
+                if (!arrastrando) return;
+                arrastrando = false;
+                escena.classList.remove('arrastrando');
+                // Mantiene el ángulo vertical dentro de -180° a 180°
+                rotX = ((rotX + 180) % 360 + 360) % 360 - 180;
+            }
+
+            escena.addEventListener('pointerup', soltar);
+            escena.addEventListener('pointercancel', soltar);
+            escena.addEventListener('mouseenter', function () { sobreCubo = true; });
+            escena.addEventListener('mouseleave', function () { sobreCubo = false; });
+
+            // Teclado: flechas para girar la caja
+            escena.addEventListener('keydown', function (e) {
+                const paso = 12;
+                if (e.key === 'ArrowLeft') { velY = -paso; }
+                else if (e.key === 'ArrowRight') { velY = paso; }
+                else if (e.key === 'ArrowUp') { velX = paso; }
+                else if (e.key === 'ArrowDown') { velX = -paso; }
+                else { return; }
+                e.preventDefault();
+            });
+
+            bucle();
+        })();
+    </script>
+
+</body>
+
+</html>

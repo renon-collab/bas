@@ -1,0 +1,809 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: #fdfbff;
+    color: #222222;
+    min-height: 100vh;
+}
+
+.header {
+    background-color: #ffffff;
+    padding: 18px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-box {
+    background-color: #beabf8;
+    color: #ffffff;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo-line1 {
+    font-weight: 900;
+    font-size: 11px;
+    color: #9275f3;
+    letter-spacing: 0.5px;
+}
+
+.logo-line2 {
+    font-weight: 900;
+    font-size: 11px;
+    color: #222222;
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333333;
+    font-weight: 700;
+    font-size: 15px;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #8b7cff;
+}
+
+.nav-links a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: #8b7cff;
+    border-radius: 2px;
+}
+
+.header-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+    background-color: #f3f0ff;
+}
+
+.hero-section {
+    background: linear-gradient(120deg, #eae4fc 0%, #f7e8fb 40%, #ffede5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+.hero-title {
+    display: flex;
+    flex-direction: column;
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    margin-bottom: 25px;
+}
+
+.title-dark {
+    color: #2a282f;
+}
+
+.title-purple {
+    color: #937bf9;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    color: #7d7a89;
+    line-height: 1.4;
+    margin-bottom: 35px;
+    font-weight: 500;
+}
+
+.btn-descubrir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #a08cff;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 16px 36px;
+    border-radius: 16px;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 10px 25px rgba(160, 140, 255, 0.35);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-descubrir:hover {
+    background-color: #8c74ff;
+    transform: translateY(-2px);
+}
+
+/* Link de registro */
+.link-registro {
+    margin-top: 16px;
+    font-size: 15px;
+    color: #7d7a89;
+    font-weight: 500;
+}
+
+.link-registro a {
+    color: #8b7cff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.link-registro a:hover {
+    text-decoration: underline;
+}
+
+/* CUBO */
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 20px;
+}
+
+.cubo-card {
+    width: 320px;
+    height: 320px;
+    background: linear-gradient(145deg, #7c64ff 0%, #6348ef 100%);
+    border-radius: 36px;
+    transform: rotate(-9deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 25px 50px rgba(100, 75, 230, 0.25);
+}
+
+.cubo-symbol {
+    font-size: 110px;
+    font-weight: 400;
+    color: #1c182d;
+    user-select: none;
+}
+
+.sparkle {
+    position: absolute;
+    color: #ffde6a;
+    font-size: 16px;
+}
+
+.sparkle-tl {
+    top: 25px;
+    right: 25px;
+}
+
+.sparkle-mr {
+    right: 15px;
+    top: 50%;
+}
+
+.sparkle-bl {
+    bottom: 25px;
+    left: 25px;
+}
+
+/* BENEFICIOS */
+.features-section {
+    background: linear-gradient(180deg, #ffede5 0%, #f7f3ff 100%);
+    padding: 30px 8% 60px 8%;
+    display: flex;
+    justify-content: center;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.feature-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(147, 123, 249, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(147, 123, 249, 0.15);
+}
+
+.feature-icon {
+    font-size: 28px;
+}
+
+.feature-card p {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2b2b2b;
+    text-align: center;
+}
+
+/* FOOTER */
+.site-footer {
+    background-color: #1a1a2e;
+    color: #b0b0c3;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-top: 4px solid #4e54c8;
+    width: 100%;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    box-sizing: border-box;
+    flex-wrap: wrap;
+}
+
+.footer-section {
+    text-align: center;
+    margin: 10px;
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-section h3 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.footer-section p {
+    color: #b0b3c1;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.footer-btn {
+    display: inline-block;
+    background-color: #2b2d3c;
+    color: #ffffff;
+    padding: 8px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background 0.3s ease;
+}
+
+.footer-btn:hover {
+    background-color: #3f4257;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .header {
+        padding: 18px 20px;
+    }
+
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 20px;
+        gap: 40px;
+    }
+
+    .hero-title {
+        font-size: 46px;
+    }
+
+    .cubo-card {
+        width: 250px;
+        height: 250px;
+    }
+
+    .cubo-symbol {
+        font-size: 80px;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   CAJA 3D INTERACTIVA (logo del inicio)
+   ============================================================ */
+.cubo-escena {
+    position: relative;
+    width: 460px;
+    height: 440px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.cubo-escena.arrastrando {
+    cursor: grabbing;
+}
+
+.cubo-escena:focus-visible {
+    outline: 3px solid #a08cff;
+    outline-offset: 6px;
+    border-radius: 30px;
+}
+
+/* Resplandor detrás de la caja */
+.cubo-aura {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 340px;
+    height: 340px;
+    margin: -170px 0 0 -170px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 100, 255, 0.38), transparent 65%);
+    opacity: 0.55;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+}
+
+.cubo-escena:hover .cubo-aura,
+.cubo-escena:focus-visible .cubo-aura {
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+/* Sombra en el piso */
+.cubo-sombra {
+    position: absolute;
+    left: 50%;
+    bottom: 62px;
+    width: 200px;
+    height: 28px;
+    margin-left: -100px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(60, 40, 160, 0.35), transparent 70%);
+    filter: blur(4px);
+    pointer-events: none;
+}
+
+/* La caja */
+.cubo-perspectiva {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1100px;
+    z-index: 1;
+}
+
+.cubo-3d {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    transform-style: preserve-3d;
+    transform: rotateX(-22deg) rotateY(32deg);
+}
+
+.cara {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    border: 3px solid rgba(255, 255, 255, 0.28);
+    backface-visibility: hidden;
+}
+
+/* Brillo diagonal para dar sensación de volumen */
+.cara::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.24), transparent 45%);
+    pointer-events: none;
+}
+
+.cara-frente {
+    transform: translateZ(110px);
+    background: linear-gradient(145deg, #8c78ff 0%, #6348ef 100%);
+}
+
+.cara-atras {
+    transform: rotateY(180deg) translateZ(110px);
+    background: linear-gradient(145deg, #7a63fa 0%, #5b41e6 100%);
+}
+
+.cara-derecha {
+    transform: rotateY(90deg) translateZ(110px);
+    background: linear-gradient(145deg, #6f56f5 0%, #5238d6 100%);
+}
+
+.cara-izquierda {
+    transform: rotateY(-90deg) translateZ(110px);
+    background: linear-gradient(145deg, #7d67fa 0%, #5c42e6 100%);
+}
+
+.cara-arriba {
+    transform: rotateX(90deg) translateZ(110px);
+    background: linear-gradient(145deg, #aa9bff 0%, #8c78ff 100%);
+}
+
+.cara-abajo {
+    transform: rotateX(-90deg) translateZ(110px);
+    background: linear-gradient(145deg, #4a33c4 0%, #3a27a8 100%);
+}
+
+.cubo-3d .cara .cubo-symbol {
+    font-size: 110px;
+    position: relative;
+}
+
+/* Chispas decorativas */
+.cubo-escena .sparkle {
+    animation: cubo-chispa 2.4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.chispa-a {
+    top: 70px;
+    left: 120px;
+}
+
+.chispa-b {
+    top: 150px;
+    right: 95px;
+    animation-delay: 0.8s;
+}
+
+.chispa-c {
+    bottom: 120px;
+    left: 100px;
+    animation-delay: 1.5s;
+}
+
+@keyframes cubo-chispa {
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* Productos que salen de la caja al pasar el mouse */
+.cubo-productos {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.producto-flota {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(0, 0) scale(0.2);
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.cubo-escena:hover .producto-flota,
+.cubo-escena:focus-visible .producto-flota {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(var(--x), var(--y)) scale(1);
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    transition-delay: calc(var(--i) * 70ms);
+}
+
+.producto-burbuja {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    animation: producto-flotar 3.2s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.4s);
+}
+
+.producto-burbuja .emoji {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(100, 75, 230, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.producto-burbuja .nombre {
+    background: rgba(255, 255, 255, 0.94);
+    color: #4b3db3;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(100, 75, 230, 0.15);
+}
+
+@keyframes producto-flotar {
+    from {
+        transform: translateY(-5px);
+    }
+
+    to {
+        transform: translateY(5px);
+    }
+}
+
+.cubo-ayuda {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #7d7a89;
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .cubo-escena {
+        transform: scale(0.8);
+        margin: -44px -46px;
+    }
+}
+
+@media (max-width: 500px) {
+    .cubo-escena {
+        transform: scale(0.65);
+        margin: -77px -80px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cubo-escena .sparkle,
+    .producto-burbuja {
+        animation: none;
+    }
+}
+
+/* ============================================================
+   LOGO 3D DEL MENÚ (la caja gira al pasar el mouse)
+   ============================================================ */
+.logo-box {
+    --lado: 38px;
+    position: relative;
+    font-size: 0; /* oculta el "?" plano: ahora se dibuja en la cara frontal (::before) */
+    background: #5a42dc; /* cara trasera */
+    border-radius: 6px;
+    transform-style: preserve-3d;
+    transform-origin: 50% 50% calc(var(--lado) / 2);
+    transform: perspective(260px) rotateY(-28deg);
+}
+
+.logo-box::before,
+.logo-box::after {
+    content: "";
+    position: absolute;
+    border-radius: 6px;
+}
+
+/* Cara frontal con el signo de interrogación */
+.logo-box::before {
+    content: "?";
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    background: linear-gradient(145deg, #8c78ff 0%, #6348ef 100%);
+    transform: translateZ(var(--lado));
+}
+
+/* Cara lateral derecha */
+.logo-box::after {
+    top: 0;
+    right: 0;
+    width: var(--lado);
+    height: 100%;
+    background: linear-gradient(145deg, #6a50f0 0%, #4c33c8 100%);
+    transform-origin: right center;
+    transform: rotateY(90deg);
+}
+
+.logo-container:hover .logo-box,
+.logo:hover .logo-box {
+    animation: logo-giro 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes logo-giro {
+    from {
+        transform: perspective(260px) rotateY(-28deg);
+    }
+
+    to {
+        transform: perspective(260px) rotateY(-62deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-container:hover .logo-box,
+    .logo:hover .logo-box {
+        animation: none;
+    }
+}
+
+/* --- ESTILO DINÁMICO Y MODERNO PARA EL MENÚ DE USUARIO --- */
+.user-menu-wrapper {
+    position: relative;
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.user-pill {
+    background: linear-gradient(135deg, #f4f0fe, #eae2fc);
+    color: #6b3ce0;
+    border: 2px solid #d4c5fc;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(107, 60, 224, 0.1);
+    transition: all 0.2s ease;
+}
+
+.user-pill:hover {
+    background: linear-gradient(135deg, #e8dffc, #d9ccff);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(107, 60, 224, 0.18);
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    background: #ffffff;
+    min-width: 200px;
+    box-shadow: 0 16px 40px rgba(107, 60, 224, 0.22);
+    border-radius: 16px;
+    border: 1px solid #dfd3fc;
+    z-index: 1000;
+    overflow: hidden;
+    animation: fadeInDropdown 0.2s ease;
+}
+
+.user-dropdown.show {
+    display: block;
+}
+
+/* Forzamos el diseño de los enlaces para que eliminen las líneas feas del navegador */
+.user-dropdown a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 13px 18px !important;
+    color: #3b354d !important;
+    text-decoration: none !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    background: transparent !important;
+    border-bottom: 1px solid #f4f0fe;
+    transition: all 0.15s ease-in-out;
+}
+
+.user-dropdown a:last-child {
+    border-bottom: none;
+}
+
+.user-dropdown a:hover {
+    background: #f5f0ff !important;
+    color: #6b3ce0 !important;
+    padding-left: 22px !important; /* Efecto deslizante dinámico */
+}
+
+.user-dropdown a.logout {
+    color: #e5484d !important;
+    border-top: 2px solid #f8f4ff;
+}
+
+.user-dropdown a.logout:hover {
+    background: #fdeaea !important;
+    color: #d32f2f !important;
+}
+
+@keyframes fadeInDropdown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas - Cubos de Misterio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="reseñas.css">
+</head>
+<script src="varita.js"></script>
+
+<body>
+
+    <section class="contenedor-reseñas">
+        <div class="resenas-encabezado">
+            <div>
+                <span class="badge-categoria" id="etiquetaCategoriaResena">Categoría</span>
+                <h2>Opiniones de esta categoría</h2>
+                <p class="texto-resenas">Cuéntanos cómo sería tu experiencia y qué te pareció la dinámica.</p>
+            </div>
+            <div class="resumen-calificacion" id="resumenCalificacion">
+                <strong>★ 0.0</strong> / 5 <span>(0 opiniones)</span>
+            </div>
+        </div>
+
+        <div id="estadoResena" class="estado-resena" style="display:none;"></div>
+
+        <form id="formResena" class="formulario-resena">
+            <div class="campo-grupo">
+                <label for="nombreResena">Tu nombre</label>
+                <input type="text" id="nombreResena" placeholder="Escribe tu nombre" maxlength="80" required>
+            </div>
+
+            <div class="campo-grupo">
+                <label>Tu calificación</label>
+                <div class="estrellas-input" id="estrellasInput" role="radiogroup"
+                    aria-label="Calificación de 1 a 5 estrellas">
+                    <span data-valor="1" title="1 estrella">★</span>
+                    <span data-valor="2" title="2 estrellas">★</span>
+                    <span data-valor="3" title="3 estrellas">★</span>
+                    <span data-valor="4" title="4 estrellas">★</span>
+                    <span data-valor="5" title="5 estrellas">★</span>
+                </div>
+                <input type="hidden" id="calificacionResena" value="0">
+            </div>
+
+            <div class="campo-grupo">
+                <label for="comentarioResena">Tu opinión</label>
+                <textarea id="comentarioResena" placeholder="Cuéntanos qué te parece esta experiencia..."
+                    maxlength="500" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-publicar">Publicar opinión</button>
+        </form>
+
+        <div class="lista-resenas">
+            <h3>Opiniones de nuestros clientes</h3>
+            <div id="resenasPublicadas"></div>
+        </div>
+    </section>
+
+    <script src="reseñas.js"></script>
+</body>
+
+</html>
